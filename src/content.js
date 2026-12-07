@@ -65,6 +65,7 @@ export const projects = [
     images: [{ src: '/projects/smartclass.jpg', alt: 'Smart Class Booking room page with a grid of available time slots' }],
     layout: 'wide',
     caseStudy: [
+      ['My role', 'Backend and database.'],
       ['Problem', 'Students had no single place to see which classrooms and labs were free, and bookings could clash with regular lectures.'],
       ['What I built', 'A Laravel web app where students search rooms by campus and faculty, check the daily agenda and request a time slot. Admins approve or reject requests from their own dashboard.'],
       ['Result', 'Requests that overlap a lecture or another booking are blocked automatically, and students get an email when their request is approved or rejected.'],
@@ -124,6 +125,14 @@ export const projects = [
 export const about = [
   "I am an Information Technology student at Universitas Lambung Mangkurat in Banjarmasin, Indonesia, and I take freelance work.",
   'I prefer software that is fast and easy to follow. PatPet, for example, runs in about 12\u00a0MB of memory.',
+];
+
+// Steps shown in the "How I work" section, in order.
+export const workSteps = [
+  ['Tell me what you need', 'Send a short description by email or WhatsApp. I reply quickly, usually with a few questions.'],
+  ['Agree on the scope', 'We settle the features, timeline and price before any code is written.'],
+  ['Build and review', 'You get working versions to try along the way, so changes happen early.'],
+  ['Hand over', 'You receive the source code and help putting the app online.'],
 ];
 
 // Each skill lists the projects above that use it (by id). 'coursework' means university assignments.

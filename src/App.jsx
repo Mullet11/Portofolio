@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { about, contact, profile, projects, services, skills } from './content.js';
+import { about, contact, profile, projects, services, skills, workSteps } from './content.js';
 import { brandIcons } from './icons.js';
 import Rivers from './Rivers.jsx';
 
@@ -334,6 +334,24 @@ function About({ showProject }) {
   );
 }
 
+function HowIWork() {
+  const ref = useReveal();
+  return (
+    <section className="section wrap" id="process" aria-labelledby="process-title" ref={ref}>
+      <h2 className="section__title" id="process-title">How I work</h2>
+      <ol className="steps">
+        {workSteps.map(([name, text], i) => (
+          <li className="step" key={name} data-reveal style={{ '--i': i }}>
+            <span className="step__num" aria-hidden="true">{i + 1}</span>
+            <h3 className="step__name">{name}</h3>
+            <p className="step__text">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Contact() {
   const links = [
     ['Email', `mailto:${contact.email}`, contact.email, <MailIcon key="m" />],
@@ -380,6 +398,7 @@ export default function App() {
         <Services />
         <Work openId={openId} setOpenId={setOpenId} />
         <About showProject={showProject} />
+        <HowIWork />
         <Contact />
       </main>
       <footer className="footer">

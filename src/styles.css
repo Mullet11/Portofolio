@@ -9,7 +9,7 @@
   --gray-11: #b4b4b4;  /* secondary text */
   --gray-12: #eeeeee;  /* primary text */
 
-  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 6px;
 
   /* IBM Carbon motion tokens */
@@ -386,6 +386,16 @@ svg.icon[fill="none"] { fill: none; }
   .skills { grid-template-columns: 1fr 1fr; }
   .footer__inner { flex-direction: column; gap: 4px; }
 }
+
+/* How I work */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: none; }
+.step { border-top: 1px solid var(--gray-6); padding-top: 20px; }
+.step__num { display: block; font-size: 15px; color: var(--gray-11); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.step__name { font-size: 20px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; }
+.step__text { color: var(--gray-11); margin: 0; max-width: 32em; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; gap: 24px; } }
+
 
 @media (prefers-reduced-motion: reduce) {
   .word, .reveal, [data-reveal], .chips[data-reveal] .chip { opacity: 1; transform: none; }
