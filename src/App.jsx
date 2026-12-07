@@ -245,7 +245,7 @@ function CursorPreview({ project }) {
   );
 }
 
-function Work({ openId, setOpenId }) {
+function Work({ openId, setOpenId, openProject }) {
   const ref = useReveal();
   const [preview, setPreview] = useState(null);
   const [canPeek, setCanPeek] = useState(false);
@@ -267,7 +267,7 @@ function Work({ openId, setOpenId }) {
             key={p.id}
             project={p}
             open={openId === p.id}
-            onToggle={() => { setPreview(null); setOpenId(openId === p.id ? null : p.id); }}
+            onToggle={() => { setPreview(null); if (openId === p.id) setOpenId(null); else openProject(p.id); }}
             onPreview={canPeek ? setPreview : () => {}}
           />
         ))}
@@ -382,12 +382,18 @@ function Contact() {
 export default function App() {
   const [openId, setOpenId] = useState(projects[0].id);
 
-  const showProject = useCallback((id) => {
+  // When a visitor opens a project, bring its row and screenshots to the top of the screen.
+  // The effect runs after the previous panel has closed, so the position is already correct.
+  // Smooth or instant follows the CSS scroll-behavior (instant with reduced motion), and
+  // scroll-padding-top keeps the row clear of the sticky header.
+  const [scrollRequest, setScrollRequest] = useState(null);
+  const openProject = useCallback((id) => {
     setOpenId(id);
-    requestAnimationFrame(() => {
-      document.getElementById(`project-${id}`)?.scrollIntoView({ block: 'start' });
-    });
+    setScrollRequest({ id });
   }, []);
+  useEffect(() => {
+    if (scrollRequest) document.getElementById(`project-${scrollRequest.id}`)?.scrollIntoView({ block: 'start' });
+  }, [scrollRequest]);
 
   return (
     <>
@@ -396,8 +402,8 @@ export default function App() {
       <main>
         <Hero />
         <Services />
-        <Work openId={openId} setOpenId={setOpenId} />
-        <About showProject={showProject} />
+        <Work openId={openId} setOpenId={setOpenId} openProject={openProject} />
+        <About showProject={openProject} />
         <HowIWork />
         <Contact />
       </main>
