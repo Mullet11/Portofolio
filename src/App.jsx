@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { about, contact, profile, projects, services, skills } from './content.js';
+import Rivers from './Rivers.jsx';
 
 const nav = [
   ['Services', '#services'],
@@ -40,14 +41,25 @@ function Header() {
 }
 
 function Hero() {
+  const words = profile.headline.split(' ');
   return (
-    <section className="hero wrap" id="top">
-      <p className="pill">{profile.location}</p>
-      <h1 className="hero__title">{profile.headline}</h1>
-      <p className="hero__intro">{profile.intro}</p>
-      <div className="hero__actions">
-        <a className="btn btn--primary" href="#contact">Contact me</a>
-        <a className="btn btn--secondary" href="#work">See my work</a>
+    <section className="hero" id="top">
+      <Rivers />
+      <div className="hero__inner wrap">
+        <p className="pill reveal" style={{ '--d': '0ms' }}>{profile.location}</p>
+        <h1 className="hero__title" aria-label={profile.headline}>
+          {words.map((word, i) => (
+            <Fragment key={i}>
+              <span className="word" aria-hidden="true" style={{ '--d': `${80 + i * 35}ms` }}>{word}</span>
+              {i < words.length - 1 ? ' ' : null}
+            </Fragment>
+          ))}
+        </h1>
+        <p className="hero__intro reveal" style={{ '--d': `${160 + words.length * 35}ms` }}>{profile.intro}</p>
+        <div className="hero__actions reveal" style={{ '--d': `${240 + words.length * 35}ms` }}>
+          <a className="btn btn--primary" href="#contact">Contact me</a>
+          <a className="btn btn--secondary" href="#work">See my work</a>
+        </div>
       </div>
     </section>
   );
@@ -77,7 +89,9 @@ function ProjectMedia({ project }) {
     return (
       <div className="media media--phones">
         {project.images.map((img) => (
-          <img key={img.src} src={img.src} alt={img.alt} loading="lazy" width="540" height="1200" />
+          <div className="shot shot--phone" key={img.src}>
+            <img src={img.src} alt={img.alt} loading="lazy" width="540" height="1200" />
+          </div>
         ))}
       </div>
     );
@@ -85,7 +99,9 @@ function ProjectMedia({ project }) {
   const img = project.images[0];
   return (
     <div className="media media--wide">
-      <img src={img.src} alt={img.alt} loading="lazy" />
+      <div className="shot">
+        <img src={img.src} alt={img.alt} loading="lazy" />
+      </div>
     </div>
   );
 }
@@ -103,7 +119,8 @@ function Project({ project, open, onToggle }) {
         </button>
       </h3>
       <p className="project__summary">{project.summary}</p>
-      <div className="project__panel" id={panelId} hidden={!open}>
+      <div className="project__panel" id={panelId} inert={!open} aria-hidden={!open}>
+        <div className="project__clip">
         <div className="panel">
           <ProjectMedia project={project} />
           <dl className="case">
@@ -118,6 +135,7 @@ function Project({ project, open, onToggle }) {
               <dd><a className="link" href={project.link} target="_blank" rel="noreferrer">View source on GitHub</a></dd>
             </div>
           </dl>
+        </div>
         </div>
       </div>
     </li>
