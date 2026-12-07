@@ -3,9 +3,9 @@
 export const profile = {
   name: "Muhammad Rakha' Athallah",
   location: 'Banjarmasin, Indonesia',
-  headline: 'I build web and mobile apps that are clear to use, with AI where it actually helps.',
+  headline: 'I build web and mobile apps that are easy to use.',
   intro:
-    'Freelance web and Android apps for small businesses and startups, with AI features where they save real time.',
+    'Freelance web and Android development for small businesses and startups. Where it saves time, I add AI, like reading receipts with the phone camera.',
 };
 
 export const contact = {
@@ -19,17 +19,17 @@ export const contact = {
 export const services = [
   {
     name: 'Web development',
-    text: 'Web applications and internal dashboards with clear flows, role-based access and a database behind them.',
+    text: 'Web apps and admin dashboards with user roles and a database.',
     tools: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'CodeIgniter 4', 'Bootstrap', 'Tailwind CSS', 'Vite', 'MySQL'],
   },
   {
     name: 'Mobile apps',
-    text: 'Native Android apps built with a clean structure, offline storage and a cloud backend.',
+    text: 'Native Android apps that store data on the phone and in the cloud.',
     tools: ['Kotlin', 'Jetpack Compose', 'XML views', 'Room', 'Retrofit', 'Coroutines', 'Firebase'],
   },
   {
     name: 'AI integration',
-    text: 'Practical AI features such as receipt scanning and spending analysis, plus data dashboards that turn raw records into findings.',
+    text: 'AI features such as receipt scanning and spending summaries, plus data dashboards built from raw records.',
     tools: ['Gemini API', 'ML Kit', 'Python', 'pandas', 'Plotly', 'Streamlit'],
   },
 ];
@@ -51,7 +51,7 @@ export const projects = [
     caseStudy: [
       ['Problem', 'Writing down every expense by hand is tedious, so personal budgets are easy to give up on.'],
       ['What I built', 'An Android app to record transactions, set financial plans and learn through short education modules. Firebase handles sign-in and cloud data; Room keeps data on the device.'],
-      ['Result', 'Point the camera at a receipt and the app reads it into a transaction. Gemini also gives a plain-language reading of your spending.'],
+      ['Result', 'Point the camera at a receipt and the app reads it into a transaction. Gemini also explains your spending in plain language.'],
     ],
     link: 'https://github.com/Mullet11/SiCuan-App',
   },
@@ -83,7 +83,7 @@ export const projects = [
     caseStudy: [
       ['Problem', 'A growing operation needs to know which rack holds which batch, and whether temperature and pH are still in a safe range.'],
       ['What I built', 'A JavaFX desktop app to manage plants, racks and batches, backed by MySQL through a DAO layer, with leaf and fruit plants modelled as separate types.'],
-      ['Result', 'A dashboard with live temperature and pH charts, a status per batch (safe, warning, critical) and a harvest-readiness check based on each plant’s minimum harvest age.'],
+      ['Result', 'A dashboard with live temperature and pH charts, a status per batch (safe, warning, critical) and a harvest-readiness check based on each plant\'s minimum harvest age.'],
     ],
     link: 'https://github.com/Mullet11/Pemrograman-2/tree/main/SIVERA',
   },
@@ -93,12 +93,12 @@ export const projects = [
     category: 'Desktop utility',
     year: '2026',
     stack: 'Rust, Win32, Direct2D',
-    summary: 'A lightweight “dynamic island” for Windows with a pixel-art pet that lives in it.',
+    summary: 'A lightweight "dynamic island" for Windows with a pixel-art pet that lives in it.',
     images: [{ src: '/projects/patpet.jpg', alt: 'PatPet pet room showing the cat, its level and its four needs' }],
     layout: 'wide',
     caseStudy: [
       ['Problem', 'Desktop widgets are often heavy web views that use far more memory than their size suggests.'],
-      ['What I built', 'A native Windows app in Rust using Win32 and Direct2D directly, with no web view. Only the pet’s area is redrawn, and animations follow the display’s refresh rate.'],
+      ['What I built', 'A native Windows app in Rust using Win32 and Direct2D directly, with no web view. Only the pet\'s area is redrawn, and animations follow the display\'s refresh rate.'],
       ['Result', 'A single executable under 1 MB that uses about 12 MB of memory and around 1% of one CPU core while the pet animates.'],
     ],
     link: 'https://github.com/Mullet11/PatPet',
@@ -122,8 +122,8 @@ export const projects = [
 ];
 
 export const about = [
-  "I am an Information Technology student at Universitas Lambung Mangkurat in Banjarmasin, Indonesia, available for freelance web, mobile and applied AI projects.",
-  'I care about software that stays quiet, fast and understandable, whether that means structuring an Android codebase cleanly, building a lightweight Windows utility in Rust, or adding AI only where it removes real work.',
+  "I am an Information Technology student at Universitas Lambung Mangkurat in Banjarmasin, Indonesia, and I take freelance work.",
+  'I prefer software that is fast and easy to follow. PatPet, for example, runs in about 12\u00a0MB of memory.',
 ];
 
 // Each skill lists the projects above that use it (by id). 'coursework' means university assignments.

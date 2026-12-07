@@ -345,7 +345,7 @@ function Contact() {
     <section className="section wrap contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 className="contact__title" id="contact-title">Have a project in mind?</h2>
-        <p className="meta">Available for freelance builds and technical collaboration.</p>
+        <p className="meta">Tell me what you want to build.</p>
       </div>
       <ul className="contact__links">
         {links.map(([label, href, detail, icon]) => (
