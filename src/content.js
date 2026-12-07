@@ -20,17 +20,17 @@ export const services = [
   {
     name: 'Web development',
     text: 'Web applications and internal dashboards with clear flows, role-based access and a database behind them.',
-    tools: 'HTML, CSS, JavaScript, PHP, Laravel, CodeIgniter 4, Bootstrap, Tailwind CSS, Vite, MySQL',
+    tools: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'CodeIgniter 4', 'Bootstrap', 'Tailwind CSS', 'Vite', 'MySQL'],
   },
   {
     name: 'Mobile apps',
     text: 'Native Android apps built with a clean structure, offline storage and a cloud backend.',
-    tools: 'Kotlin, Jetpack Compose, XML views, Room, Retrofit, Coroutines, Firebase',
+    tools: ['Kotlin', 'Jetpack Compose', 'XML views', 'Room', 'Retrofit', 'Coroutines', 'Firebase'],
   },
   {
     name: 'AI integration',
     text: 'Practical AI features such as receipt scanning and spending analysis, plus data dashboards that turn raw records into findings.',
-    tools: 'Gemini API, ML Kit text recognition, Python, pandas, Plotly, Streamlit',
+    tools: ['Gemini API', 'ML Kit', 'Python', 'pandas', 'Plotly', 'Streamlit'],
   },
 ];
 
@@ -126,9 +126,39 @@ export const about = [
   'I care about software that stays quiet, fast and understandable, whether that means structuring an Android codebase cleanly, building a lightweight Windows utility in Rust, or adding AI only where it removes real work.',
 ];
 
+// Each skill lists the projects above that use it (by id). 'coursework' means university assignments.
 export const skills = [
-  ['Web', ['HTML & CSS', 'JavaScript', 'PHP', 'Laravel', 'CodeIgniter 4', 'Bootstrap', 'Tailwind CSS', 'Vite']],
-  ['Mobile', ['Kotlin', 'Jetpack Compose', 'XML views', 'Room', 'Retrofit', 'Firebase']],
-  ['AI & data', ['Gemini API', 'ML Kit', 'Python', 'pandas', 'Plotly', 'Streamlit', 'MySQL', 'Docker']],
-  ['Other', ['Rust (Win32, Direct2D)', 'Java & JavaFX', 'C & C++']],
+  ['Web', [
+    ['HTML & CSS', ['smartclass']],
+    ['JavaScript', ['smartclass']],
+    ['PHP', ['smartclass']],
+    ['Laravel', ['smartclass']],
+    ['CodeIgniter 4', ['coursework']],
+    ['Bootstrap', ['coursework']],
+    ['Tailwind CSS', ['smartclass']],
+    ['Vite', ['smartclass']],
+  ]],
+  ['Mobile', [
+    ['Kotlin', ['sicuan']],
+    ['Jetpack Compose', ['sicuan']],
+    ['XML views', ['coursework']],
+    ['Room', ['sicuan']],
+    ['Retrofit', ['sicuan']],
+    ['Firebase', ['sicuan']],
+  ]],
+  ['AI & data', [
+    ['Gemini API', ['sicuan']],
+    ['ML Kit', ['sicuan']],
+    ['Python', ['surgery']],
+    ['pandas', ['surgery']],
+    ['Plotly', ['surgery']],
+    ['Streamlit', ['surgery']],
+    ['MySQL', ['sivera']],
+    ['Docker', ['coursework']],
+  ]],
+  ['Other', [
+    ['Rust (Win32, Direct2D)', ['patpet']],
+    ['Java & JavaFX', ['sivera']],
+    ['C & C++', ['coursework']],
+  ]],
 ];

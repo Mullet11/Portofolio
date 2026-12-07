@@ -33,7 +33,7 @@ export default function Rivers() {
     let start = performance.now();
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.getBoundingClientRect();
       w = rect.width;
       h = rect.height;
@@ -65,8 +65,13 @@ export default function Rivers() {
       }
     };
 
+    let last = 0;
     const loop = (now) => {
-      draw(now);
+      // 30 fps is plenty for a slow drift and halves the work per second
+      if (now - last >= 33 || reduce.matches) {
+        last = now;
+        draw(now);
+      }
       if (!reduce.matches && visible && !document.hidden) raf = requestAnimationFrame(loop);
     };
 
